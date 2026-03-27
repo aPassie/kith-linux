@@ -1,6 +1,15 @@
 // daemon entrypoint
 
+mod cli;
+
+use clap::Parser;
+
 #[tokio::main]
 async fn main() {
-    println!("kith starting up");
+    let cli = cli::Cli::parse();
+    match cli.command {
+        cli::Command::Run => {
+            println!("kith starting up");
+        }
+    }
 }
