@@ -1,6 +1,7 @@
 // daemon entrypoint
 
 mod cli;
+mod dbus;
 mod transport;
 
 use clap::Parser;
@@ -11,6 +12,7 @@ async fn main() -> anyhow::Result<()> {
     match cli.command {
         cli::Command::Run => {
             let t = transport::Transport::start().await?;
+            let _bus = dbus::session().await?;
             println!("kith node {}", t.id());
         }
     }
