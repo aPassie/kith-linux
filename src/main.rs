@@ -2,6 +2,7 @@
 
 mod cli;
 mod dbus;
+mod pairing;
 mod transport;
 
 use clap::Parser;
