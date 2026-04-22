@@ -3,6 +3,7 @@
 mod cli;
 mod dbus;
 mod pairing;
+mod plugins;
 mod transport;
 
 use clap::Parser;
