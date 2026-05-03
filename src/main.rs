@@ -4,6 +4,7 @@ mod cli;
 mod dbus;
 mod pairing;
 mod plugins;
+mod session;
 mod transport;
 
 use clap::Parser;
@@ -16,6 +17,7 @@ async fn main() -> anyhow::Result<()> {
             let t = transport::Transport::start().await?;
             let _bus = dbus::session().await?;
             println!("kith node {}", t.id());
+            t.accept_loop().await?;
         }
         cli::Command::Pair => {
             let (_priv_key, pub_key) = pairing::keystore::load_or_create()?;
