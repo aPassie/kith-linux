@@ -1,3 +1,19 @@
+[Error]
+enum KithError {
+    "InvalidPeerId",
+    "NetworkError",
+    "NotInitialized",
+    "AlreadyInitialized",
+};
+
 namespace kith {
-    string greet(string name);
+    [Throws=KithError]
+    void init(string peer_id_hex);
+
+    [Throws=KithError]
+    void push_clipboard(string text);
+
+    string? pop_clipboard();
+
+    string our_id();
 };
