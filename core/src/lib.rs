@@ -1,5 +1,7 @@
 // kith shared core
 
+pub mod proto;
+
 pub fn greet(name: String) -> String {
     format!("hello {}", name)
 }
