@@ -1,0 +1,10 @@
+# kith socket activation
+
+[Unit]
+Description=kith sync daemon socket
+
+[Socket]
+ListenStream=%t/kith.sock
+
+[Install]
+WantedBy=sockets.target

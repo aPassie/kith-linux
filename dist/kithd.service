@@ -1,0 +1,14 @@
+# kith sync daemon
+
+[Unit]
+Description=kith sync daemon
+Requires=kithd.socket
+After=kithd.socket
+
+[Service]
+Type=simple
+ExecStart=%h/.cargo/bin/kithd run
+Restart=on-failure
+
+[Install]
+WantedBy=default.target
