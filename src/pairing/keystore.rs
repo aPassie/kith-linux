@@ -19,13 +19,11 @@ pub fn load_or_create() -> Result<(Vec<u8>, Vec<u8>)> {
     let priv_path = dir.join("static.priv");
     let pub_path = dir.join("static.pub");
     if priv_path.exists() && pub_path.exists() {
-        let priv_key = fs::read(&priv_path)?;
-        let pub_key = fs::read(&pub_path)?;
-        Ok((priv_key, pub_key))
+        Ok((fs::read(&priv_path)?, fs::read(&pub_path)?))
     } else {
-        let kp = snow::Builder::new(super::handshake::params()).generate_keypair()?;
-        fs::write(&priv_path, &kp.private)?;
-        fs::write(&pub_path, &kp.public)?;
-        Ok((kp.private, kp.public))
+        let (priv_key, pub_key) = kith_core::pairing::generate_keypair()?;
+        fs::write(&priv_path, &priv_key)?;
+        fs::write(&pub_path, &pub_key)?;
+        Ok((priv_key, pub_key))
     }
 }

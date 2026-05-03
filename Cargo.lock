@@ -2187,9 +2187,11 @@ dependencies = [
 name = "kith-core"
 version = "0.1.0"
 dependencies = [
+ "anyhow",
  "blake3",
  "postcard",
  "serde",
+ "snow",
  "uniffi",
 ]
 
@@ -2201,6 +2203,7 @@ dependencies = [
  "clap",
  "hex",
  "iroh",
+ "kith-core",
  "snow",
  "tokio",
  "wl-clipboard-rs",

@@ -12,6 +12,7 @@ name = "kithd"
 path = "src/main.rs"
 
 [dependencies]
+kith-core = { path = "core" }
 anyhow = "1.0.102"
 clap = { version = "4.6.1", features = ["derive"] }
 hex = "0.4.3"
