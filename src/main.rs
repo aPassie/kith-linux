@@ -17,6 +17,14 @@ async fn main() -> anyhow::Result<()> {
             let _bus = dbus::session().await?;
             println!("kith node {}", t.id());
         }
+        cli::Command::Pair => {
+            let (_priv_key, pub_key) = pairing::keystore::load_or_create()?;
+            println!("our public key: {}", hex::encode(pub_key));
+        }
+        cli::Command::Status => {
+            let dir = pairing::keystore::config_dir()?;
+            println!("kith config: {}", dir.display());
+        }
     }
     Ok(())
 }
