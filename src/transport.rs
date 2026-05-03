@@ -22,6 +22,10 @@ impl Transport {
         self.endpoint.id()
     }
 
+    pub async fn dial(&self, peer: EndpointId) -> Result<iroh::endpoint::Connection> {
+        Ok(self.endpoint.connect(peer, ALPN).await?)
+    }
+
     pub async fn accept_loop(&self) -> Result<()> {
         loop {
             let Some(incoming) = self.endpoint.accept().await else {
@@ -30,8 +34,13 @@ impl Transport {
             tokio::spawn(async move {
                 match incoming.await {
                     Ok(conn) => {
-                        let remote = conn.remote_id();
-                        println!("connected from {remote:?}");
+                        println!("connected from {:?}", conn.remote_id());
+                        if let Err(e) =
+                            crate::clipboard_sync::handle(conn, crate::session::Side::Responder)
+                                .await
+                        {
+                            eprintln!("session ended: {e}");
+                        }
                     }
                     Err(e) => eprintln!("connection error: {e}"),
                 }

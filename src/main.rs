@@ -1,6 +1,7 @@
 // daemon entrypoint
 
 mod cli;
+mod clipboard_sync;
 mod dbus;
 mod pairing;
 mod plugins;
@@ -15,7 +16,6 @@ async fn main() -> anyhow::Result<()> {
     match cli.command {
         cli::Command::Run => {
             let t = transport::Transport::start().await?;
-            let _bus = dbus::session().await?;
             println!("kith node {}", t.id());
             t.accept_loop().await?;
         }
@@ -26,6 +26,14 @@ async fn main() -> anyhow::Result<()> {
         cli::Command::Status => {
             let dir = pairing::keystore::config_dir()?;
             println!("kith config: {}", dir.display());
+        }
+        cli::Command::Dial { peer } => {
+            let t = transport::Transport::start().await?;
+            let peer_id: iroh::EndpointId = peer.parse()?;
+            println!("our node {}", t.id());
+            let conn = t.dial(peer_id).await?;
+            println!("dialed {peer_id}");
+            clipboard_sync::handle(conn, session::Side::Initiator).await?;
         }
     }
     Ok(())

@@ -13,4 +13,5 @@ pub enum Command {
     Run,
     Pair,
     Status,
+    Dial { peer: String },
 }
